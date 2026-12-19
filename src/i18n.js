@@ -3,14 +3,16 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import HttpApi from 'i18next-http-backend';
 
+const publicUrl = process.env.PUBLIC_URL.replace(/\/$/, '');
+
 i18n
   .use(HttpApi)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    supportedLngs: ['en', 'cz'],
+    supportedLngs: ['en', 'cs'],
     fallbackLng: 'en',
-    debug: true,
+    debug: process.env.NODE_ENV === 'development',
     interpolation: {
       escapeValue: false 
     },
@@ -19,7 +21,7 @@ i18n
       cache: ['cookie']
     },
     backend: {
-      loadPath: 'locales/{{lng}}/translation.json', //add mh-portfolio/locales...
+      loadPath: `${publicUrl}/locales/{{lng}}/translation.json`,
     },
   });
 

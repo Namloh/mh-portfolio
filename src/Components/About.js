@@ -1,17 +1,10 @@
 import React from 'react';
 import { Typography, Box } from '@mui/material';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { TypeAnimation } from 'react-type-animation';
 
 const About = ({ isMobile }) => {
   const { t } = useTranslation();
-
-  const calculateAge = (birthYear) => {
-    const currentYear = new Date().getFullYear();
-    return currentYear - birthYear;
-  };
-
-  const age = calculateAge(2005);
 
   return (
     <Box id="about" sx={{ mb: 8 }}>
@@ -26,12 +19,17 @@ const About = ({ isMobile }) => {
         />
       </Typography>
 
-      <Typography variant="p" fontSize={isMobile ? 18 : 21}>
-        {t('introduction', { age })}
+      <Typography variant="body1" component="p" fontSize={isMobile ? 18 : 21}>
+        {t('introduction')}
       </Typography>
 
       <Typography variant="body1" fontSize={isMobile ? 18 : 21} mt={2}>
-        <span dangerouslySetInnerHTML={{ __html: t('aboutText') }} />
+        <Trans
+          i18nKey="aboutText"
+          components={{
+            skill: <Box component="span" sx={{ color: 'primary.light', fontWeight: 600 }} />,
+          }}
+        />
       </Typography>
     </Box>
   );

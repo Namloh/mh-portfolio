@@ -45,6 +45,31 @@ const Projects = () => {
       <Divider sx={{ my: 2 }} />
 
       <Link
+        href="https://wc-radar-7149d.web.app/map"
+        target="_blank"
+        rel="noopener noreferrer"
+        sx={{
+          textDecoration: 'none',
+          color: theme.palette.text.primary,
+          display: 'flex',
+          alignItems: 'center',
+          marginBottom: '10px',
+          cursor: 'pointer',
+          '&:hover .project-arrow': { transform: 'translateX(6px)' },
+        }}
+      >
+        <Typography variant="body1" sx={{ fontSize: isMobile ? '1.1rem' : '1.25rem', fontWeight: 'bold', display: 'inline-block' }}>
+          {t('project6')}
+        </Typography>
+        <ArrowForwardIcon className="project-arrow" sx={{ color: theme.palette.text.primary, ml: 1, transition: 'transform 0.3s ease' }} />
+      </Link>
+      <Typography variant="body2" sx={{ fontSize: '1rem', color: theme.palette.text.secondary, marginTop: '5px' }}>
+        {t('project6Description')}
+      </Typography>
+
+      <Divider sx={{ my: 2 }} />
+
+      <Link
         href="https://geniusbistro.cz/"
         target="_blank"
         rel="noopener noreferrer"
@@ -148,7 +173,7 @@ const Projects = () => {
       <Typography variant="body2" sx={{ fontSize: '1rem', color: theme.palette.text.secondary, marginTop: '5px' }}>
         {t('project5Description')}
       </Typography>
-   
+
     </HoverSection>
   );
 };
